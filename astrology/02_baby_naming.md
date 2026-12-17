@@ -11,7 +11,7 @@ This requires:
 
 From all the tables titled under **Nakshatra Seed Syllables** (in the next section of this document):
    - Each **nakshatra** has **4 padas**
-   - Each pada has a **seed syllable (Beeja akshara)**
+   - Each pada has a **seed syllable** (also known as **Beeja akshara**)
 
 Example:
 If the baby is born in **Rohini**, **Pada 2**, the syllable is **Va**.
