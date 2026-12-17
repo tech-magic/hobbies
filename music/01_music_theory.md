@@ -25,6 +25,18 @@
   </a>
 </p>
 
+> Order of Sharps: **FCGDAEB**
+>
+> **F**ather **C**harles **G**oes **D**own **A**nd **E**nds **B**attle
+
+> Order of Flats: **BEADGCF**
+>
+> **B**attle **E**nds **A**nd **D**own **G**oes **C**harles' **F**ather
+
+https://www.sixmonthsrebellion.com/en/blog/posts/circle-of-fifths-16-applicable-ways-you-can-use-right-now-1of2?srsltid=AfmBOor5Ul9vdF4KWi3XhuYSiL1vAresBJC6BQO8FcCe65tTDM2jVGAA
+
+https://www.readmusicmethod.com/circle-of-fifths
+
 ---
 
 ### Minor Scales
