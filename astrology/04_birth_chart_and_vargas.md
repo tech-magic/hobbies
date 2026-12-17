@@ -75,7 +75,7 @@ It uses the exact same planetary longitudes calculated in D1 (with Lahiri ayanam
 
 ![How to Create a D2 (Hora) Chart in Vedic Astrology](images/d2_chart_calculation.png)
 
-### 3. Calculating the D2 Ascendant (Hora Lagna)
+> **Calculating the D2 Ascendant (Hora Lagna):**
 
 Apply the same Hora rule to the D1 Ascendant:
 
@@ -83,7 +83,7 @@ Apply the same Hora rule to the D1 Ascendant:
 * Sagittarius is an **odd sign**, and $9.897^\circ$ falls in $0^\circ$–$15^\circ$.
 * Therefore, **D2 Ascendant = Leo**.
 
-### 4. Key Takeaways
+## Key Takeaways
 
 1. **Foundation:** All Vargas (`D2`, `D9`, `D10`, ..., `D64`) are derived from the same sidereal planetary longitudes computed for the D1 chart.
 2. **D2 Split:** Each $30^\circ$ sign is split into two $15^\circ$ halves and mapped to either Leo or Cancer.
