@@ -1,13 +1,105 @@
 # 👶 Step-by-Step Baby Naming Logic 
 
-1. **Calculate the baby’s Janma Nakshatra & Pada**
+## Step 1: Calculate the baby’s Janma Nakshatra & Pada
 
 This requires:
    - **Birth date**
    - **Birth time**
    - **Birth location**
 
-2. **Look up the corresponding syllable**
+To calculate a person's (in this case baby's) **Nakshatra** and **Pada** using the **Swiss Ephemeris** (`pyswisseph`) with the **Lahiri (Chitrapaksha) Ayanamsa**, follow these steps:
+
+1. **Convert Local Time to UTC & Compute Julian Day:** Convert the local birth date and time into Universal Time (UTC) using the birthplace's historical time zone offset, and pass it to `swe.julday(year, month, day, ut_hours)` to obtain the Julian Day (`jd`).
+2. **Configure Sidereal Mode (Lahiri):** Set the ephemeris to use the sidereal zodiac with Lahiri Ayanamsa via:
+   ```python
+   swe.set_sid_mode(swe.SIDM_LAHIRI)
+   ```
+3. **Compute the Moon's Sidereal Longitude:** Obtain the Moon's geocentric sidereal longitude (`lon_moon`) by calling:
+   ```python
+   lon_moon = swe.calc_ut(jd, swe.MOON, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0]
+   ```
+4. **Determine the Nakshatra:** The $360^\circ$ sidereal zodiac is divided into 27 equal Nakshatras of $13^\circ 20'$ ($13.3333^\circ$, or $800'$) each. Calculate the zero-based Nakshatra index with:
+   ```python
+   nakshatra_index = int(lon_moon / (360 / 27))  # 0 = Ashwini ... 26 = Revati
+   ```
+5. **Determine the Pada:** Each Nakshatra is further split into 4 Padas of $3^\circ 20'$ ($3.3333^\circ$, or $200'$) each. Find the Moon's offset inside that Nakshatra and calculate the Pada (1 to 4):
+   ```python
+   offset = lon_moon % (360 / 27)
+   pada = int(offset / (360 / 108)) + 1
+   ```
+
+> **End to End - Python Example >**
+
+```python
+import swisseph as swe
+
+NAKSHATRAS = [
+    "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
+    "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni",
+    "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
+    "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha",
+    "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+]
+
+def get_nakshatra_and_pada(year, month, day, local_hour, local_minute, tz_offset_hours):
+    # 1. Convert local birth time to UTC decimal hours
+    local_decimal_hours = local_hour + (local_minute / 60.0)
+    ut_hours = local_decimal_hours - tz_offset_hours
+
+    # 2. Compute Julian Day (UTC)
+    jd = swe.julday(year, month, day, ut_hours, swe.GREG_CAL)
+
+    # 3. Set sidereal mode to Lahiri (Chitrapaksha) Ayanamsa
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+
+    # 4. Calculate the Moon's geocentric sidereal longitude
+    lon_moon = swe.calc_ut(jd, swe.MOON, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0]
+
+    # 5. Calculate Nakshatra (0 to 26) and Pada (1 to 4)
+    nakshatra_span = 360.0 / 27.0   # 13°20' (13.3333...°)
+    pada_span = 360.0 / 108.0       # 3°20'  (3.3333...°)
+
+    nakshatra_index = int(lon_moon / nakshatra_span)
+    offset_in_nakshatra = lon_moon % nakshatra_span
+    pada = int(offset_in_nakshatra / pada_span) + 1
+
+    return {
+        "julian_day": jd,
+        "moon_sidereal_lon": lon_moon,
+        "nakshatra": NAKSHATRAS[nakshatra_index],
+        "nakshatra_index": nakshatra_index,
+        "pada": pada
+    }
+
+# Example: 1 January 2000, 18:00 Local Time, Colombo (UTC +06:00)
+result = get_nakshatra_and_pada(
+    year=2000,
+    month=1,
+    day=1,
+    local_hour=18,
+    local_minute=0,
+    tz_offset_hours=6.0
+)
+
+print(f"Julian Day (UT):   {result['julian_day']:.6f}")
+print(f"Moon Sidereal Lon: {result['moon_sidereal_lon']:.6f}°")
+print(f"Nakshatra:         {result['nakshatra']} (index {result['nakshatra_index']})")
+print(f"Pada:              {result['pada']}")
+```
+
+**Expected Output:**
+```text
+Julian Day (UT):   2451545.000000
+Moon Sidereal Lon: 199.470553°
+Nakshatra:         Swati (index 14)
+Pada:              4
+```
+
+---
+
+## Step 2: Derive a suitable baby name using baby's birth Nakshatra and Pada
+
+1. **Look up the corresponding syllable**
 
 From all the tables titled under **Nakshatra Seed Syllables** (in the next section of this document):
    - Each **nakshatra** has **4 padas**
@@ -16,7 +108,7 @@ From all the tables titled under **Nakshatra Seed Syllables** (in the next secti
 Example:
 If the baby is born in **Rohini**, **Pada 2**, the syllable is **Va**.
 
-3. **Choose a modern name beginning with this syllable**
+2. **Choose a modern name beginning with this syllable**
 
 The syllable need not be rigid; it can be adjusted slightly.
 
@@ -32,7 +124,7 @@ Parents choose a name that:
 
 ---
 
-# 🪷 Nakshatra Seed Syllables
+## 🪷 Nakshatra Seed Syllables
 
 ### 🔥 Fire (Agni)  
 **Ashwini, Krittika, Magha, Mula**
